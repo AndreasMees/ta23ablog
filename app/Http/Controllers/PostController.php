@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;        // ← SEE RIDA ON VAJALIK!
+use App\Models\Like;
 use Illuminate\Http\Request;
 
 class PostController extends Controller
