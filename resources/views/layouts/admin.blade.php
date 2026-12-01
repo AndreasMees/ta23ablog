@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin paneel | Minu Blogi</title>
+    <title>Admin paneel | Andreas Blogi</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css" rel="stylesheet" type="text/css" />
@@ -30,7 +30,7 @@
         <div class="container mx-auto">
             <div class="flex-1">
                 <a href="/admin" class="btn btn-ghost text-2xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
-                    🔧 Admin paneel
+                    🔧 Andreas Admin
                 </a>
             </div>
             <div class="hidden md:flex gap-2">
@@ -39,6 +39,13 @@
                 <a href="/" class="btn btn-ghost">📝 Vaata blogi</a>
             </div>
             <div class="flex-none gap-2">
+                <!-- Otsingu nupp -->
+                <button class="btn btn-ghost btn-circle" onclick="searchModal.showModal()">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+                
                 <!-- Teemade valija -->
                 <div class="dropdown dropdown-end">
                     <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
@@ -54,6 +61,24 @@
             </div>
         </div>
     </nav>
+
+    <!-- Otsingu modaal -->
+    <dialog id="searchModal" class="modal">
+        <div class="modal-box">
+            <h3 class="font-bold text-lg mb-4">🔍 Otsi postitusi</h3>
+            <form action="/search" method="GET">
+                <input type="text" name="q" placeholder="Kirjuta otsingusõna..." 
+                       class="input input-bordered w-full" autocomplete="off" required>
+                <div class="modal-action">
+                    <button type="submit" class="btn btn-primary">Otsi</button>
+                    <button type="button" class="btn btn-ghost" onclick="searchModal.close()">Sulge</button>
+                </div>
+            </form>
+        </div>
+        <form method="dialog" class="modal-backdrop">
+            <button>close</button>
+        </form>
+    </dialog>
 
     <!-- Hero -->
     <div class="animated-gradient text-white py-16">
@@ -77,7 +102,13 @@
 
     <!-- Footer -->
     <footer class="footer footer-center bg-base-300 text-base-content p-6 mt-12">
-        <p>Made with ❤️ using Laravel & DaisyUI</p>
+        <div>
+            <p class="text-2xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
+                Andreas Blogi
+            </p>
+            <p>Made with ❤️ using Laravel & DaisyUI</p>
+            <p class="text-sm opacity-50 mt-6">© 2026 Andreas Blogi. Kõik õigused kaitstud.</p>
+        </div>
     </footer>
 
     <script>
